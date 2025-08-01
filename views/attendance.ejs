@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mark Attendance</title>
+</head>
+<body>
+  <h2>Mark Attendance</h2>
+
+  <!-- Class selection -->
+  <form action="/attendance/load" method="POST">
+    <select name="classId" required>
+      <option value="">Select Class</option>
+      <% classes.forEach(cls => { %>
+        <option value="<%= cls._id %>" <%= selectedClass == cls._id ? "selected" : "" %>><%= cls.name %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Load Students</button>
+  </form>
+
+  <!-- Attendance Form -->
+  <% if (students.length > 0) { %>
+    <form action="/attendance/mark" method="POST">
+      <input type="date" name="attendanceDate" required />
+
+      <table border="1" cellpadding="5">
+        <tr>
+          <th>Name</th>
+          <th>Roll No</th>
+          <th>Status</th>
+        </tr>
+        <% students.forEach((stu, index) => { %>
+          <tr>
+            <td><%= stu.name %></td>
+            <td><%= stu.rollNo %></td>
+            <td>
+              <input type="hidden" name="studentIds[]" value="<%= stu._id %>" />
+              <select name="statuses[]">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </td>
+          </tr>
+        <% }) %>
+      </table>
+
+      <button type="submit">Mark Attendance</button>
+    </form>
+  <% } %>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Students</title>
+</head>
+<body>
+  <h2>All Students</h2>
+  <ul>
+    <% students.forEach(stu => { %>
+      <li><%= stu.name %> - <%= stu.rollNo %> - <%= stu.class.name %></li>
+    <% }) %>
+  </ul>
+
+  <h3>Add New Student</h3>
+  <form method="POST" action="/students">
+    <input type="text" name="name" placeholder="Student Name" required>
+    <input type="text" name="rollNo" placeholder="Roll Number" required>
+    <select name="classId" required>
+      <% classes.forEach(cls => { %>
+        <option value="<%= cls._id %>"><%= cls.name %> - <%= cls.subject %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Add</button>
+  </form>
+</body>
+</html>
